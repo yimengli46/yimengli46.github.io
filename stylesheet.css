@@ -115,10 +115,6 @@ tr:has(> td[style*="width:35%"]):has(papertitle) > td:first-child { padding-left
 tr:has(> td[style*="width:35%"]):has(papertitle) > td:last-child { padding-right: 0 !important; width: 69% !important; }
 tr:has(> td[style*="width:35%"]):has(papertitle) img { width: 100%; max-width: 290px; border: 1px solid var(--line); }
 tr:has(> td[style*="width:35%"]):has(papertitle) p { margin-bottom: 0; }
-/* Featured LLM project */
-tr:has(> td > a[href*="LLMEngineering"] > papertitle) > td { background: #edf6f8; border-top: 1px solid #d2e7ec; border-bottom: 1px solid #d2e7ec !important; }
-tr:has(> td > a[href*="LLMEngineering"] > papertitle) > td:first-child { padding-left: 16px !important; border-left: 1px solid #d2e7ec; border-radius: 12px 0 0 12px; }
-tr:has(> td > a[href*="LLMEngineering"] > papertitle) > td:last-child { padding-right: 16px !important; border-right: 1px solid #d2e7ec; border-radius: 0 12px 12px 0; }
 .one, .two { width: 160px; height: 160px; }
 .one { position: relative; }
 .two { position: absolute; }
@@ -134,8 +130,6 @@ span.highlight { background: #fff0b8; }
   tr:has(> td[style*="width:35%"]):has(papertitle) { display: block; padding: 16px 0; border-bottom: 1px solid var(--line); }
   tr:has(> td[style*="width:35%"]):has(papertitle) > td { display: block; width: 100% !important; padding: 6px 0 !important; border: 0 !important; }
   tr:has(> td[style*="width:35%"]):has(papertitle) img { max-width: 260px; }
-  tr:has(> td > a[href*="LLMEngineering"] > papertitle) { background: #edf6f8; padding: 14px; border-radius: 12px; border: 1px solid #d2e7ec; }
-  tr:has(> td > a[href*="LLMEngineering"] > papertitle) > td { padding: 6px 0 !important; border: 0 !important; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
 @media print { body { padding: 0; background: white; } body > table { box-shadow: none; border: 0 !important; } }
