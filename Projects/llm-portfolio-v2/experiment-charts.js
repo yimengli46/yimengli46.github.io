@@ -3,11 +3,12 @@ const palette=['#087d83','#536fba','#c17b32'];
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
 const svgEl=(tag,attrs,text)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n};
 for(const host of document.querySelectorAll('[data-experiment]')){
- const head=el('div',undefined,'experiment-head');head.append(el('h3','Experimental dashboard'),el('span','SYNTHETIC · NOT MEASURED','sample-tag'));host.append(head);
+ const measured=host.dataset.experiment==='m1';
+ const head=el('div',undefined,'experiment-head');head.append(el('h3','Experimental dashboard'),el('span',measured?'REPORTED MEASUREMENTS':'SYNTHETIC · NOT MEASURED',measured?'measured-tag':'sample-tag'));host.append(head);
  const grid=el('div',undefined,'experiment-grid');host.append(grid);
  for(const c of (window.EXPERIMENT_DATA?.[host.dataset.experiment]||[])){
   const card=el('article',undefined,'exp-chart');grid.append(card);card.append(el('h4',c.title),el('p',c.unit));
-  const svg=svgEl('svg',{viewBox:'0 0 440 235',role:'img','aria-label':c.title+' (synthetic data)'});card.append(svg);
+  const svg=svgEl('svg',{viewBox:'0 0 440 235',role:'img','aria-label':c.title+(measured?' (reported measurements)':' (synthetic data)')});card.append(svg);
   const left=49,right=425,top=15,bottom=176,w=right-left,h=bottom-top;
   const max=Math.max(...c.series.flatMap(s=>s.values));const cap=c.unit.includes('%')?100:c.unit==='MRR'?1:Math.ceil(max*1.08/(10**Math.floor(Math.log10(max))))*10**Math.floor(Math.log10(max));
   const y=v=>bottom-v/cap*h;const step=w/c.labels.length;const x=i=>left+step*(i+.5);

@@ -1,46 +1,44 @@
 window.EXPERIMENT_DATA = {
   "m1": [
     {
-      "title": "Document retention",
+      "title": "Document retention (baseline)",
       "unit": "documents",
       "labels": [
-        "Raw",
-        "Quality filter",
-        "Paragraph cleaning"
+        "Input",
+        "Retained",
+        "Rejected"
       ],
       "series": [
         {
           "name": "Documents",
           "values": [
-            10000,
-            6900,
-            6300
+            6368,
+            5618,
+            750
           ]
         }
       ],
       "kind": "bar",
-      "note": "Illustrative shard of 10,000 documents; sequential counts."
+      "note": "Reported baseline results: 88.22% retained, 11.78% rejected. The optimized retained count has not been independently verified."
     },
     {
-      "title": "Preprocessing throughput",
-      "unit": "docs/s",
+      "title": "Dataset generation time",
+      "unit": "seconds",
       "labels": [
-        "Serial",
-        "4 workers",
-        "8 workers"
+        "Baseline",
+        "Optimized"
       ],
       "series": [
         {
-          "name": "Throughput",
+          "name": "Runtime",
           "values": [
-            120,
-            410,
-            710
+            118,
+            57
           ]
         }
       ],
       "kind": "bar",
-      "note": "Hypothetical scaling experiment, not an executed benchmark."
+      "note": "Reported generation times on the same 6,368-record shard; 2.07× speedup. Individual optimization effects and run-to-run variability were not measured."
     }
   ],
   "m2": [

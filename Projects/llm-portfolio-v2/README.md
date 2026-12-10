@@ -1,5 +1,7 @@
-# LLM Engineering portfolio — experimental preview
+# LLM Engineering portfolio
 
-Open index.html in a browser with both JavaScript files in the same directory. No build tools, API keys, or network dependencies. Copy all three files into Projects/LLMEngineering/ in your GitHub Pages repository.
+Open index.html with both JavaScript files in the same directory. No build tools, API keys, or network dependencies are required.
 
-All 18 experimental charts use synthetic data, clearly labeled throughout the page. The course handouts specify methods and targets, not actual outcomes. The capstone is a proposed technical QA study. Replace the values and notes in experiment-data.js with measured results, then update the corresponding labels and evidence text in index.html only when verified. Keep raw logs, configurations, test splits, hardware details, and code/checkpoint links as evidence. Existing interactive demonstrations are explanatory simulations.
+Homework 1 charts use author-reported Common Crawl measurements documented in Chapter 1 of the technical study report: 6,368 input documents, 5,618 retained at baseline, 118 s baseline and 57 s optimized. Derived statistics are distinguished from measurements; optimized output equivalence and independent reruns are not established. All other experiment dashboards retain clearly labeled synthetic values. The capstone remains a proposed study, and interactive demonstrations are educational simulations.
+
+When completing subsequent assignments, replace synthetic data and update the corresponding evidence text and chart status. Keep raw logs, configurations, test splits, hardware details, and code/checkpoint links as evidence.
